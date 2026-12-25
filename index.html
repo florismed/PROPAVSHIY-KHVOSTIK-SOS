@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пропавший хвостик — помогаем найти питомца</title>
+<style>
+  :root{
+    --cream:#fdf8f2; --teal:#2f6b5e; --teal-dark:#225046; --terra:#e07a5f;
+    --terra-dark:#c25f46; --ink:#33403c; --muted:#6b7a74; --card:#ffffff; --line:#eadfd2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"PT Sans",Verdana,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px}
+  a{color:var(--teal)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;gap:22px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--teal-dark);text-decoration:none}
+  .logo svg{width:34px;height:34px}
+  .nav nav{margin-left:auto;display:flex;gap:20px}
+  .nav nav a{color:var(--ink);text-decoration:none;font-size:16px}
+  .nav nav a:hover{color:var(--terra)}
+  .nav .cta{background:var(--terra);color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;transition:background .2s}
+  .nav .cta:hover{background:var(--terra-dark)}
+  @media (max-width:720px){.nav nav{display:none}}
+
+  .hero{padding:56px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero h1{font-size:40px;line-height:1.15;color:var(--teal-dark)}
+  .hero h1 span{color:var(--terra)}
+  .hero p{margin:16px 0 26px;font-size:18px;color:var(--muted);max-width:46ch}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;transition:transform .15s, background .2s}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-terra:hover{background:var(--terra-dark);transform:translateY(-2px)}
+  .btn-line{border:2px solid var(--teal);color:var(--teal);margin-left:10px}
+  .btn-line:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art svg{width:100%;max-width:380px;height:auto}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}.hero h1{font-size:32px}}
+
+  section{padding:56px 0}
+  .kicker{color:var(--terra);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+  h2{font-size:30px;color:var(--teal-dark);margin:8px 0 18px}
+  .lede{color:var(--muted);max-width:64ch;margin-bottom:30px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(47,107,94,.12)}
+  .card svg{width:44px;height:44px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:8px;color:var(--teal-dark)}
+  .card p{color:var(--muted);font-size:15.5px}
+  @media (max-width:820px){.cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}}
+
+  .steps{counter-reset:st;list-style:none;display:grid;gap:16px;max-width:760px}
+  .steps li{counter-increment:st;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  .steps li::before{content:counter(st);flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  details summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--teal-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:color .2s}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-size:22px;color:var(--terra);transition:transform .2s;flex:0 0 auto}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .ans{padding:0 20px 18px;color:var(--muted)}
+
+  .contact{background:var(--teal);color:#fff;border-radius:20px;padding:44px 36px;display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .contact h2{color:#fff}
+  .contact p{color:#d7e6e1;max-width:48ch}
+  .contact .btn{background:#fff;color:var(--teal-dark)}
+  .contact .btn:hover{background:#f3ede4;transform:translateY(-2px)}
+  .contact .tg-mini{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#d7e6e1;font-size:15px}
+  .contact .tg-mini svg{width:20px;height:20px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Пропавший хвостик — на главную">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="31" rx="12" ry="10" fill="#e07a5f"/>
+        <ellipse cx="10" cy="19" rx="5" ry="7" fill="#2f6b5e"/>
+        <ellipse cx="20" cy="13" rx="5" ry="7" fill="#2f6b5e"/>
+        <ellipse cx="31" cy="13" rx="5" ry="7" fill="#2f6b5e"/>
+        <ellipse cx="40" cy="19" rx="5" ry="7" fill="#2f6b5e"/>
+      </svg>
+      Пропавший хвостик
+    </a>
+    <nav aria-label="Разделы сайта">
+      <a href="#about">О канале</a>
+      <a href="#how">Как действуем</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Связаться</a>
+    </nav>
+    <a class="cta" href="https://t.me/Kirgifka" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Помощь потерявшимся питомцам</p>
+        <h1>Пропал хвостик?<br>Мы поможем его <span>найти</span></h1>
+        <p>«Пропавший хвостик» — телеграм-канал о потерянных и найденных животных: объявления, советы по поиску и поддержка тех, кто переживает за четвероногого друга.</p>
+        <a class="btn btn-terra" href="https://t.me/Kirgifka" target="_blank" rel="noopener">Подписаться на канал</a>
+        <a class="btn btn-line" href="#faq">Частые вопросы</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 380 300">
+          <rect x="0" y="0" width="380" height="300" rx="24" fill="#2f6b5e"/>
+          <circle cx="70" cy="60" r="6" fill="#ffffff" opacity=".25"/>
+          <circle cx="320" cy="50" r="8" fill="#ffffff" opacity=".2"/>
+          <circle cx="330" cy="230" r="6" fill="#ffffff" opacity=".25"/>
+          <ellipse cx="190" cy="200" rx="88" ry="72" fill="#e07a5f"/>
+          <path d="M240 245 Q280 250 292 222 Q296 208 284 214 Q270 222 252 220 Z" fill="#e07a5f"/>
+          <ellipse cx="160" cy="128" rx="17" ry="26" fill="#2f6b5e"/>
+          <ellipse cx="220" cy="128" rx="17" ry="26" fill="#2f6b5e"/>
+          <ellipse cx="160" cy="134" rx="8" ry="15" fill="#f3d9c2"/>
+          <ellipse cx="220" cy="134" rx="8" ry="15" fill="#f3d9c2"/>
+          <ellipse cx="190" cy="168" rx="40" ry="30" fill="#f3d9c2"/>
+          <ellipse cx="190" cy="176" rx="16" ry="11" fill="#33403c"/>
+          <circle cx="150" cy="156" r="6" fill="#33403c"/>
+          <circle cx="230" cy="156" r="6" fill="#33403c"/>
+          <ellipse cx="104" cy="66" rx="9" ry="13" fill="#f3ede4"/>
+          <ellipse cx="130" cy="48" rx="9" ry="13" fill="#f3ede4"/>
+          <ellipse cx="158" cy="66" rx="9" ry="13" fill="#f3ede4"/>
+          <ellipse cx="130" cy="74" rx="16" ry="13" fill="#f3ede4"/>
+          <path d="M292 108 q14 -16 28 0 q-6 -26 -14 -26 q-8 0 -14 26" fill="#f3d9c2"/>
+          <path d="M300 106 q10 -10 12 -22 q-14 6 -16 24 q4 -2 4 -2z" fill="#c25f46"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="about" class="reveal">
+      <p class="kicker">О канале</p>
+      <h2>Что такое «Пропавший хвостик»</h2>
+      <p class="lede">Это канал, где владельцы и добрые люди объединяются ради одной цели — вернуть животных домой. Здесь публикуют объявления, делятся рабочими способами поиска и просто поддерживают.</p>
+      <div class="cards">
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="11" stroke="#2f6b5e" stroke-width="3"/>
+            <path d="M28.5 28.5 L40 40" stroke="#e07a5f" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3>Объявления о пропаже</h3>
+          <p>Публикуем сообщения о пропавших и найденных животных — с описанием, приметами и районом поиска.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 42 C12 34 6 26 6 18 C6 12 11 8 16 8 C20 8 22.5 10 24 12 C25.5 10 28 8 32 8 C37 8 42 12 42 18 C42 26 36 34 24 42Z" fill="#e07a5f" opacity=".85"/>
+            <path d="M17 20 h14 M24 13 v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Советы по поиску</h3>
+          <p>Что делать в первые часы, куда смотреть, где расклеивать объявления и как вести приманивание.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 6 C13 6 5 13 5 22 C5 27 8 31 12 34 L11 42 L19 37 C20.5 37.3 22 37.5 24 37.5 C35 37.5 43 30.5 43 22 C43 13 35 6 24 6Z" fill="#2f6b5e"/>
+            <circle cx="17" cy="21" r="2.4" fill="#fff"/>
+            <circle cx="31" cy="21" r="2.4" fill="#fff"/>
+            <path d="M17 28 q7 5 14 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          </svg>
+          <h3>Поддержка и общение</h3>
+          <p>В комментариях подбирают слова и подсказки те, кто сам прошёл через поиск питомца.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="reveal">
+      <p class="kicker">Как действуем</p>
+      <h2>Питомец пропал — что делать</h2>
+      <p class="lede">Самое важное — не паниковать и действовать по порядку. Короткий план первых шагов.</p>
+      <ol class="steps">
+        <li><span><strong>Обыщите дом и округу.</strong> Загляните в укромные места: шкафы, подвалы, щели под лестницами. Кошки часто сидят рядом с домом, просто молча переждивают.</span></li>
+        <li><span><strong>Расклейте объявления.</strong> Фото, приметы, район и ваш телефон. Листайте листовки на столбах, у подъездов, ветклиник и зоомагазинов.</span></li>
+        <li><span><strong>Напишите в наш канал.</strong> Отправьте сообщение — мы опубликуем объявление, и его увидят подписчики из вашего района.</span></li>
+        <li><span><strong>Обойдите соседей и дворы.</strong> Спросите дворников, консьержей и тех, кто кормит уличных животных: они часто первыми замечают новичков.</span></li>
+        <li><span><strong>Проверяйте объявления о найденных.</strong> Найденных животных отдают и в соцсети, и в приюты — сверяйте приметы хотя бы раз в день.</span></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="reveal">
+      <p class="kicker">Вопросы и ответы</p>
+      <h2>Частые вопросы</h2>
+      <p class="lede">Собрали то, о чём спрашивают чаще всего. Не нашли свой вопрос — напишите нам в Telegram.</p>
+      <details>
+        <summary>Мой питомец пропал. Что сделать в первую очередь?</summary>
+        <div class="ans">Начните с осмотра квартиры и ближайших дворов — большинство животных находятся в радиусе пары кварталов. Сразу разместите объявление с фото и приметами, а затем напишите в канал: мы поможем его распространить.</div>
+      </details>
+      <details>
+        <summary>Как разместить объявление в «Пропавшем хвостике»?</summary>
+        <div class="ans">Напишите администратору в Telegram: пришлите фото питомца, породу, окрас, приметы (клеймо, ошейник), район и дату пропажи, а также контакты для откликнувшихся. Объявление выйдет в канале после проверки.</div>
+      </details>
+      <details>
+        <summary>Я нашёл(ла) животное. Куда обратиться?</summary>
+        <div class="ans">Сфотографируйте животное и опишите, где его нашли. Мы опубликуем пост о находке, а параллельно можно показать питомца ветеринару: возможно, у него есть клеймо или чип, по которым найдётся хозяин.</div>
+      </details>
+      <details>
+        <summary>Через сколько репостят объявления?</summary>
+        <div class="ans">Обычно быстро, но точный срок зависит от того, когда администратор увидит сообщение. Если объявление срочное — напишите об этом прямо в первом сообщении.</div>
+      </details>
+      <details>
+        <summary>Можно ли просить совета, если питомец ещё не пропал?</summary>
+        <div class="ans">Конечно. В канале обсуждают профилактику: ошейники с адресником, чипирование, поведение кошек и собак после переезда и многое другое. Заходите и спрашивайте.</div>
+      </details>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="contact">
+        <div>
+          <p class="kicker" style="color:#f3b7a3">Связаться</p>
+          <h2>Напишите нам в Telegram</h2>
+          <p>Пропал питомец, нашли бездомного или просто есть вопрос — пишите администратору канала. Отвечаем по мере сил, обычно в течение дня.</p>
+          <p class="tg-mini">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2Z" fill="#fff"/>
+              <path d="M5.5 11.7 L17.5 7 L15.2 17.5 L11.2 14 L9 15.8 L9 12.6 Z" fill="#2f6b5e"/>
+              <path d="M9 12.6 L15.2 8.2 L11.2 14" fill="#9fbcb3"/>
+            </svg>
+            Telegram: @Kirgifka
+          </p>
+        </div>
+        <a class="btn" href="https://t.me/Kirgifka" target="_blank" rel="noopener">Открыть чат @Kirgifka</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>«Пропавший хвостик» — помогаем животным вернуться домой</span>
+    <a href="https://t.me/Kirgifka" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">@Kirgifka в Telegram</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
